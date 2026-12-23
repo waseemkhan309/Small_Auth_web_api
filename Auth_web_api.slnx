@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../xUnit/xUnit.csproj" />
+  <Project Path="Auth_web_api.csproj" />
+</Solution>
