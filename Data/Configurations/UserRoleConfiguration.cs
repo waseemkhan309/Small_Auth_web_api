@@ -10,7 +10,13 @@ namespace Auth_web_api.Data.Configurations
         {
             builder.ToTable("UserRoles");
 
-            builder.HasKey(ur => new { ur.UserId, ur.RoleId });
+            builder.HasKey(ur => ur.Id);
+
+            builder.Property(ur => ur.Id)
+                .ValueGeneratedNever();
+
+            builder.HasIndex(ur => new { ur.UserId, ur.RoleId })
+                .IsUnique();
 
             builder.HasOne(ur => ur.User)
                 .WithMany(u => u.UserRoles)

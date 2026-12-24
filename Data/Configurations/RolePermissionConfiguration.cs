@@ -10,7 +10,13 @@ namespace Auth_web_api.Data.Configurations
         {
             builder.ToTable("RolePermissions");
 
-            builder.HasKey(rp => new { rp.RoleId, rp.PermissionId });
+            builder.HasKey(rp => rp.Id);
+
+            builder.Property(rp => rp.Id)
+                .ValueGeneratedNever();
+
+            builder.HasIndex(rp => new { rp.RoleId, rp.PermissionId })
+                .IsUnique();
 
             builder.HasOne(rp => rp.Role)
                 .WithMany(r => r.RolePermissions)

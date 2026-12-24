@@ -13,7 +13,7 @@ namespace Auth_web_api.Data.Configurations
             builder.HasKey(r => r.Id);
 
             builder.Property(r => r.Id)
-                .UseIdentityByDefaultColumn();
+                .ValueGeneratedNever();
 
             builder.Property(r => r.Name)
                 .IsRequired()

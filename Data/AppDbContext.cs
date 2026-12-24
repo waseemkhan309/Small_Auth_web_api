@@ -1,9 +1,10 @@
 using Auth_web_api.Models;
+using Auth_web_api.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace Auth_web_api.Data
 {
-    public class AppDbContext : DbContext
+    public class AppDbContext : DbContext, IUnitOfWork
     {
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
         {

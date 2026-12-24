@@ -1,4 +1,4 @@
 <Solution>
-  <Project Path="../xUnit/xUnit.csproj" />
   <Project Path="Auth_web_api.csproj" />
+  <Project Path="tests/Auth_web_api.Tests/Auth_web_api.Tests.csproj" />
 </Solution>
