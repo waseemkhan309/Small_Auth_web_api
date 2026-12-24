@@ -1,16 +1,12 @@
 using System.Text;
 using Auth_web_api.Data;
 using Auth_web_api.Exception;
-using Auth_web_api.Models;
+using Auth_web_api.ExtensionMethod;
 using Auth_web_api.Options;
-using Auth_web_api.Repositories.Implementations;
-using Auth_web_api.Repositories.Interfaces;
-using Auth_web_api.Services.Implementations;
-using Auth_web_api.Services.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Scalar.AspNetCore;
 
 namespace Auth_web_api
 {
@@ -48,16 +44,9 @@ namespace Auth_web_api
             builder.Services.AddDbContext<AppDbContext>(options =>
                 options.UseNpgsql(connectionString));
 
-            // Repository pattern
-            builder.Services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<AppDbContext>());
-            builder.Services.AddScoped<IUserRepository, UserRepository>();
-            builder.Services.AddScoped<IRoleRepository, RoleRepository>();
-            builder.Services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
-
-            // Services
-            builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
-            builder.Services.AddScoped<ITokenService, TokenService>();
-            builder.Services.AddScoped<IAuthService, AuthService>();
+            // Repository pattern and application services
+            builder.Services.AddRepositories();
+            builder.Services.AddServices();
 
             // Authentication
             builder.Services
@@ -90,6 +79,7 @@ namespace Auth_web_api
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
+                app.MapScalarApiReference();
             }
 
             app.UseHttpsRedirection();

@@ -43,6 +43,9 @@ Auth_web_api/
 │  ├─ NotFoundException.cs
 │  ├─ ConflictException.cs
 │  └─ GlobalExceptionHandler.cs  IExceptionHandler -> ProblemDetails
+├─ ExtensionMethod/
+│  ├─ RepositoryExtensions.cs    AddRepositories() DI extension
+│  └─ ServiceExtensions.cs       AddServices() DI extension
 ├─ Docs/
 │  └─ ARCHITECTURE.md            This document
 └─ tests/
@@ -138,6 +141,10 @@ dotnet test Auth_web_api.slnx
 dotnet ef migrations add InitialCreate
 dotnet ef database update
 dotnet run
+
+# Development URLs
+# OpenAPI JSON: http://localhost:<port>/openapi/v1.json
+# Scalar UI:    http://localhost:<port>/scalar/v1
 ```
 
 ## 8. Next Steps / Recommendations
