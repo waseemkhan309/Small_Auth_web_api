@@ -14,6 +14,8 @@ namespace Auth_web_api
     {
         public static void Main(string[] args)
         {
+            const string FrontendCorsPolicy = "Frontend";
+
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
@@ -22,6 +24,26 @@ namespace Auth_web_api
 
             builder.Services.AddProblemDetails();
             builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+
+            // CORS: allow the Angular dev server to call this API directly.
+            // Configure additional frontend origins under "Cors:AllowedOrigins".
+            var allowedOrigins = builder.Configuration
+                .GetSection("Cors:AllowedOrigins")
+                .Get<string[]>() ?? [];
+
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy(FrontendCorsPolicy, policy =>
+                {
+                    if (allowedOrigins.Length > 0)
+                    {
+                        policy.WithOrigins(allowedOrigins)
+                            .AllowAnyHeader()
+                            .AllowAnyMethod()
+                            .SetPreflightMaxAge(TimeSpan.FromMinutes(10));
+                    }
+                });
+            });
 
             // Options
             builder.Services.Configure<JwtOptions>(
@@ -75,6 +97,7 @@ namespace Auth_web_api
 
             // Configure the HTTP request pipeline.
             app.UseExceptionHandler();
+            app.UseCors(FrontendCorsPolicy);
 
             if (app.Environment.IsDevelopment())
             {
